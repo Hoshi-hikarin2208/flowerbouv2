@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -84,8 +84,9 @@
         <label for="bouquetSize">Bouquet size
           <select id="bouquetSize">
             <option value="small">Small</option>
-            <option value="medium" selected>Medium</option>
-            <option value="large">Big</option>
+            <option value="medium">Medium</option>
+            <option value="large">Large</option>
+            <option value="big" selected>Big</option>
             <option value="super">Bigger</option>
             <option value="extra">Extra large</option>
           </select>
@@ -95,7 +96,7 @@
             <option value="garden">Garden mix</option>
             <option value="romance">Rose garden</option>
             <option value="wildflower">Wildflower</option>
-            <option value="lily">Lily and orchid</option>
+            <option value="lily" selected>Lilies and orchid</option>
             <option value="sunset">Golden sunset</option>
             <option value="pastel">Soft pastel</option>
             <option value="bridal">Bridal ivory</option>
@@ -119,6 +120,7 @@
         <label for="backgroundMood">Ambiance
           <select id="backgroundMood">
             <option value="rose">Rose garden</option>
+            <option value="night" selected>Deep blue</option>
             <option value="moon">Moonlit lake</option>
             <option value="garden">Enchanted garden</option>
             <option value="plum">Velvet dusk</option>
@@ -180,7 +182,7 @@ function resize() {
   screen.width = w * dpr; screen.height = h * dpr;
   sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-  fontSize = clamp(Math.floor(Math.min(w / 48, h / 64)), 7, 14);
+  fontSize = clamp(Math.floor(Math.min(w / 112, h / 96)), 7, 9);
   sctx.font = `bold ${fontSize}px Menlo, Consolas, "DejaVu Sans Mono", monospace`;
   cellW = sctx.measureText('M').width || fontSize * 0.6;
   cellH = fontSize;
@@ -204,7 +206,7 @@ function makeSeed() {
   return Math.floor(Math.random() * 2147483646) + 1;
 }
 let R;
-const SIZE = { lily: 0.19, rose: 0.105, daisy: 0.082, tulip: 0.15, sunflower: 0.14, lavender: 0.2, gyp: 0.105, cosmos: 0.1,
+const SIZE = { lily: 0.145, rose: 0.105, daisy: 0.082, tulip: 0.15, sunflower: 0.14, lavender: 0.2, gyp: 0.105, cosmos: 0.1,
   peony: 0.14, ranunculus: 0.12, orchid: 0.12, anemone: 0.11, carnation: 0.12, poppy: 0.12, iris: 0.13,
   hydrangea: 0.13, marigold: 0.12, chrysanthemum: 0.13, hibiscus: 0.14, magnolia: 0.15, lotus: 0.14,
   daffodil: 0.13, bluebell: 0.13, zinnia: 0.13, camellia: 0.14 };
@@ -227,7 +229,7 @@ const BOUQUET_STYLES = {
   garden: { flowers: FLOWER_TYPES, spread: 1.1, dome: 0.78, length: 1 },
   romance: { flowers: ['rose', 'peony', 'ranunculus', 'carnation', 'orchid', 'hydrangea', 'gyp'], spread: 0.98, dome: 0.82, length: 0.96 },
   wildflower: { flowers: ['daisy', 'cosmos', 'poppy', 'chrysanthemum', 'lavender', 'gyp', 'anemone', 'iris'], spread: 1.2, dome: 0.72, length: 1.06 },
-  lily: { flowers: ['lily', 'orchid', 'iris', 'hydrangea', 'peony', 'gyp'], spread: 1.04, dome: 0.8, length: 1.02 },
+  lily: { flowers: ['lily', 'lily', 'lily', 'lily', 'orchid', 'orchid', 'hydrangea', 'gyp'], spread: 1.12, dome: 0.76, length: 1.06 },
   sunset: { flowers: ['sunflower', 'marigold', 'tulip', 'hibiscus', 'poppy', 'ranunculus', 'daisy'], spread: 1.12, dome: 0.76, length: 1 },
   pastel: { flowers: ['peony', 'rose', 'orchid', 'hydrangea', 'lily', 'cosmos', 'carnation', 'daisy'], spread: 1.02, dome: 0.84, length: 0.96 },
   bridal: { flowers: ['magnolia', 'lotus', 'camellia', 'rose', 'peony', 'orchid', 'gyp'], spread: 0.94, dome: 0.84, length: 0.94 },
@@ -247,6 +249,7 @@ const WRAP_PALETTES = {
 };
 const BACKGROUND_THEMES = {
   rose: { center: '#38202f', middle: '#1b111b', edge: '#05060b', glow: '255,125,170', accent: '255,205,172' },
+  night: { center: '#354656', middle: '#293a4b', edge: '#182532', glow: '140,164,185', accent: '198,214,222' },
   moon: { center: '#1e2d4d', middle: '#101729', edge: '#040711', glow: '122,170,255', accent: '211,226,255' },
   garden: { center: '#203b32', middle: '#101c19', edge: '#030806', glow: '135,208,156', accent: '226,242,179' },
   plum: { center: '#352039', middle: '#1a1021', edge: '#08050b', glow: '206,126,235', accent: '255,192,218' },
@@ -256,11 +259,12 @@ const BACKGROUND_THEMES = {
   aurora: { center: '#183743', middle: '#101a2a', edge: '#04070d', glow: '116,220,197', accent: '198,255,227' }
 };
 const BOUQUET_SIZES = {
-  small: { count: 26, scale: 0.76 },
-  medium: { count: 42, scale: 0.9 },
-  large: { count: 64, scale: 0.98 },
-  super: { count: 76, scale: 1.07 },
-  extra: { count: 88, scale: 1.15 }
+  small: { count: 16, scale: 0.76 },
+  medium: { count: 24, scale: 0.9 },
+  large: { count: 32, scale: 1.04 },
+  big: { count: 36, scale: 1.06 },
+  super: { count: 40, scale: 1.08 },
+  extra: { count: 44, scale: 1.12 }
 };
 let stems = [], fillers = [], bouquetScale = 1, t0 = performance.now();
 let activeStyle = 'garden', activeWrapper = 'blush', activeBackground = 'rose', currentSeed = 0, giftTagBounds = null, letterOpen = false;
@@ -301,19 +305,19 @@ function generateBouquet(sizeName, styleName, seed) {
       type, a,
       L: LEN[type] * style.length * dome + (R() - 0.5) * 0.08,
       bend: (R() - 0.5) * 0.2,
-      delay: R() * 0.9, dur: 2.8 + R() * 1.1,
-      bloomAt: 3.7 + R() * 2.7,
+      delay: R() * 0.25, dur: 1.8 + R() * 0.6,
+      bloomAt: 1.1 + R() * 0.55,
       rot: R() * 6.28, size: SIZE[type] * (0.92 + R() * 0.2),
       seed: (R() * 1e6) | 0,
-      leaves: Array.from({ length: type === 'lavender' || type === 'gyp' ? 2 : 2 + (R() * 2 | 0) }, (_, k) => ({
-        at: 0.15 + k * 0.12 + R() * 0.04, side: k % 2 ? 1 : -1, len: 0.09 + R() * 0.05, ang: 0.5 + R() * 0.5 }))
+      leaves: Array.from({ length: type === 'lavender' || type === 'gyp' ? 1 : 2 }, (_, k) => ({
+        at: 0.19 + k * 0.16 + R() * 0.04, side: k % 2 ? 1 : -1, len: 0.065 + R() * 0.035, ang: 0.5 + R() * 0.5 }))
     };
   });
-  const fillerCount = Math.max(9, Math.round(profile.count * 0.24));
+  const fillerCount = Math.max(5, Math.round(profile.count * 0.12));
   fillers = Array.from({ length: fillerCount }, (_, i) => ({
     a: lerp(-1.12, 1.12, i / Math.max(1, fillerCount - 1)) + (R() - 0.5) * 0.14,
-    L: 0.46 + R() * 0.26, bend: (R() - 0.5) * 0.2,
-    delay: R() * 0.8, dur: 3 + R(), n: 9 + (R() * 4 | 0), seed: i
+    L: 0.42 + R() * 0.22, bend: (R() - 0.5) * 0.2,
+    delay: R() * 0.8, dur: 3 + R(), n: 7 + (R() * 3 | 0), seed: i
   }));
   t0 = performance.now();
 }
@@ -321,10 +325,10 @@ function generateBouquet(sizeName, styleName, seed) {
 const initialSeed = sharedGift && sharedGift.seed ? sharedGift.seed : makeSeed();
 const configRng = rng(initialSeed);
 const pick = values => values[Math.floor(configRng() * values.length)];
-const initialSize = sharedGift ? sharedGift.size : pick(Object.keys(BOUQUET_SIZES));
-activeStyle = sharedGift ? sharedGift.style : pick(Object.keys(BOUQUET_STYLES));
-activeWrapper = sharedGift ? sharedGift.wrapper : pick(Object.keys(WRAP_PALETTES));
-activeBackground = sharedGift ? sharedGift.background : pick(Object.keys(BACKGROUND_THEMES));
+const initialSize = sharedGift ? sharedGift.size : 'big';
+activeStyle = sharedGift ? sharedGift.style : 'lily';
+activeWrapper = sharedGift ? sharedGift.wrapper : 'blush';
+activeBackground = sharedGift ? sharedGift.background : 'night';
 mode = sharedGift ? sharedGift.mode : 'ascii';
 
 if (sharedGift) {
@@ -350,6 +354,7 @@ if (sharedGift) {
   document.getElementById('wrapperColor').value = sharedGift.wrapper;
 }
 generateBouquet(initialSize, activeStyle, initialSeed);
+t0 -= 4200;
 
 const Y0 = 0.2;                                          // binding point where all stems gather
 function stemPoint(s, t) {
@@ -899,7 +904,7 @@ function renderScene(t) {
     for (let k = 0; k < f.n; k++) {
       const u = .2 + k / f.n * .8; if (g < u) continue;
       const [x, y] = stemPoint(f, u), [xn, yn] = stemPoint(f, u + .02), d = Math.atan2(yn - y, xn - x);
-      roundLeaf(c, x * S, y * S, d + (k % 2 ? 1 : -1) * .9, S * .06, (g - u) * 6);
+      roundLeaf(c, x * S, y * S, d + (k % 2 ? 1 : -1) * .9, S * .045, (g - u) * 6);
     }
   }
   // stems + leaves
@@ -914,8 +919,8 @@ function renderScene(t) {
       const [x, y] = stemPoint(s, i / 40);
       i ? c.lineTo(x * S, y * S) : c.moveTo(x * S, y * S);
     }
-    c.strokeStyle = stemColor; c.lineWidth = S * .013; c.stroke();
-    c.strokeStyle = '#e2f5a644'; c.lineWidth = Math.max(1, S * .003); c.stroke();
+    c.strokeStyle = stemColor; c.lineWidth = S * .01; c.stroke();
+    c.strokeStyle = '#e2f5a633'; c.lineWidth = Math.max(1, S * .0025); c.stroke();
     for (const lf of s.leaves) {
       if (g < lf.at) continue;
       const [x, y] = stemPoint(s, lf.at), [xn, yn] = stemPoint(s, lf.at + .02), d = Math.atan2(yn - y, xn - x);
@@ -928,7 +933,7 @@ function renderScene(t) {
   for (const s of stems) {
     if (ease((t - s.delay) / s.dur) < .999) continue;
     const [x, y] = stemPoint(s, 1), [xp, yp] = stemPoint(s, .95);
-    heads.push({ s, x: x * S, y: y * S, dir: Math.atan2(y - yp, x - xp), bp: clamp((t - s.bloomAt) / 2.4, 0, 1) });
+    heads.push({ s, x: x * S, y: y * S, dir: Math.atan2(y - yp, x - xp), bp: clamp((t - s.bloomAt) / 1.6, 0, 1) });
   }
   heads.sort((a, b) => b.s.size - a.s.size);
   const order = { lavender: 0, gyp: 1 };
@@ -1334,7 +1339,7 @@ function frame(now) {
   const style = BOUQUET_STYLES[activeStyle] || BOUQUET_STYLES.garden;
   const fitByWidth = w * .92 / (1.45 * Math.max(.85, style.spread / 1.1));
   ox = w / 2; oy = h * .56;
-  S = Math.min(Math.min(w * .54, h * .48) * bouquetScale, fitByWidth);
+  S = Math.min(Math.min(w * .54, h * .54) * bouquetScale, fitByWidth);
   drawBackground(t);
   renderScene(t);
   if (mode === 'mix') { sctx.globalAlpha = .3; sctx.drawImage(scene, 0, 0, w, h); sctx.globalAlpha = 1; }
